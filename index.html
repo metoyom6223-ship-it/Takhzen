@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>مساحتي</title>
+<style>
+:root{--bg:#101522;--panel:rgba(19,26,42,.82);--panel2:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--txt:#f0f3fa;--muted:#a8b1c4;--glow:#a78bfa;--blue:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+#backdrop{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35;filter:blur(0px);transform:scale(1);display:none}
+.shade{position:fixed;inset:0;z-index:-1;background:rgba(8,12,22,.68);pointer-events:none}
+.app{width:min(1120px,100%);margin:auto;min-height:100vh;padding:16px;display:grid;grid-template-columns:245px 1fr;gap:14px}
+.side,.main,.modalBox{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:19px;box-shadow:0 16px 50px #0003}
+.side{padding:17px;display:flex;flex-direction:column;gap:15px;height:calc(100vh - 32px);position:sticky;top:16px}
+.brand{font-weight:700;font-size:19px;padding:4px 5px}.profile{display:flex;align-items:center;gap:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#7dd3fc,#a78bfa);display:grid;place-items:center;color:#111827;font-weight:800}
+.profile small,.muted{color:var(--muted);font-size:12px}
+.menu{display:grid;gap:7px}.menu button{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:var(--txt);padding:11px 12px;border-radius:11px;font:inherit;cursor:pointer}
+.menu button:hover,.menu button.active{background:#a78bfa18;border-color:#a78bfa55}
+.storageHint{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;line-height:1.7}
+.main{padding:20px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted)}
+button,.pick{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 13px;cursor:pointer}
+button:hover,.pick:hover{border-color:#a78bfa88;background:#a78bfa18}
+.primary{background:linear-gradient(135deg,#9c8be8,#7ebee8);border:0;color:#111827;font-weight:700}
+.primary:hover{filter:brightness(1.08)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 12px}
+input[type=search]{flex:1;min-width:150px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#090e1a77;color:var(--txt);font:inherit;outline:none}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.filter{font-size:12px;padding:7px 12px;color:var(--muted)}.filter.active{color:var(--txt);border-color:#a78bfa88;background:#a78bfa20}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
+.file{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;min-width:0}
+.fileIcon{height:75px;border-radius:10px;background:linear-gradient(135deg,#8b9cf022,#7dd3fc12);display:grid;place-items:center;font-size:24px;margin-bottom:10px;color:#c7d2fe}
+.fileName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fileMeta{font-size:11px;color:var(--muted);margin:4px 0 10px}
+.fileBtns{display:flex;gap:6px}.fileBtns button{font-size:11px;padding:6px 9px}
+.empty{grid-column:1/-1;text-align:center;padding:52px 10px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);line-height:2}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:17px}
+input[type=file]{display:none}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}
+.modalBox{width:min(480px,100%);max-height:90vh;overflow:auto;padding:18px}
+.modalHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modalHead h2{font-size:17px;margin:0}
+.close{padding:5px 10px}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px}
+input[type=range]{width:100%;accent-color:#a78bfa}
+.modalActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.preview{max-width:100%;max-height:50vh;border-radius:12px;margin-top:12px}
+@media(max-width:720px){.app{display:flex;flex-direction:column;padding:10px}.side{height:auto;position:static;padding:12px}.brand{font-size:17px}.menu{grid-template-columns:repeat(3,1fr)}.menu button{text-align:center;font-size:12px;padding:9px 4px}.storageHint{display:none}.main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<video id="backdrop" autoplay muted loop playsinline></video><div class="shade" id="shade"></div>
+<div class="app">
+<aside class="side">
+  <div class="brand" id="brand">مساحتي</div>
+  <div class="profile"><div class="avatar">م</div><div><div id="profileName">ملفي</div><small>مساحة شخصية</small></div></div>
+  <nav class="menu">
+    <button class="active" data-view="all">كل الملفات</button>
+    <button data-view="image">الصور</button>
+    <button data-view="video">الفيديوهات</button>
+    <button data-view="other">ملفات أخرى</button>
+    <button id="settingsOpen">الإعدادات</button>
+  </nav>
+  <div class="storageHint">نسخة تجريبية<br>الملفات المضافة هنا مؤقتة على نفس الصفحة.</div>
+</aside>
+<main class="main">
+  <div class="top"><div><h1 id="heading">كل الملفات</h1><div class="sub">ملفاتك في مكان واحد</div></div><label class="pick primary" for="upload">＋ إضافة ملفات</label><input id="upload" type="file" multiple></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن ملف..."><button id="sort">ترتيب: الأحدث</button></div>
+  <div class="filters">
+    <button class="filter active" data-view="all">الكل</button><button class="filter" data-view="image">صور</button><button class="filter" data-view="video">فيديو</button><button class="filter" data-view="other">مستندات وملفات</button>
+  </div>
+  <section class="grid" id="files"><div class="empty">لا توجد ملفات بعد<br>اضغط «إضافة ملفات» للبدء</div></section>
+  <div class="note">ملاحظة: الواجهة دي نموذج تجريبي. التخزين السحابي ومشاركة الروابط مش مفعّلين لسه؛ هنربط Google Drive في مرحلة تالية بعد تجهيز اتصال آمن.</div>
+</main>
+</div>
+
+<div class="overlay" id="settingsModal"><div class="modalBox">
+ <div class="modalHead"><h2>الإعدادات</h2><button class="close" data-close>✕</button></div>
+ <div class="field"><label>اسم التطبيق</label><input id="nameInput" type="search" value="مساحتي"></div>
+ <div class="modalActions"><button class="primary" id="saveName">حفظ الاسم</button></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <h3 style="font-size:14px;margin:0 0 12px">خلفية التطبيق</h3>
+ <label class="pick" for="bgFile">📁 اختر صورة أو فيديو</label><input id="bgFile" type="file" accept="image/*,video/*">
+ <div class="field"><label>درجة التعتيم <span id="opVal">35%</span></label><input id="opacity" type="range" min="0" max="85" value="35"></div>
+ <div class="field"><label>التكبير <span id="zoomVal">100%</span></label><input id="zoom" type="range" min="100" max="160" value="100"></div>
+ <div class="field"><label>إزاحة أفقية <span id="xVal">0%</span></label><input id="posX" type="range" min="-50" max="50" value="0"></div>
+ <div class="field"><label>إزاحة رأسية <span id="yVal">0%</span></label><input id="posY" type="range" min="-50" max="50" value="0"></div>
+ <div class="field"><label>تمويه الخلفية <span id="blurVal">0px</span></label><input id="blur" type="range" min="0" max="20" value="0"></div>
+ <div class="modalActions"><button id="resetBg">🔄 ضبط</button><button id="defaultBg">إعادة افتراضي</button></div>
+</div></div>
+<div class="overlay" id="previewModal"><div class="modalBox">
+ <div class="modalHead"><h2 id="previewTitle">معاينة الملف</h2><button class="close" data-close>✕</button></div><div id="previewContent"></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);let records=[],current='all',reverse=false,bgUrl=null;
+const upload=$('upload'),filesEl=$('files');
+function typeOf(f){return f.type.startsWith('image/')?'image':f.type.startsWith('video/')?'video':'other'}
+function prettySize(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';if(n<1073741824)return(n/1048576).toFixed(1)+' MB';return(n/1073741824).toFixed(2)+' GB'}
+function render(){
+ let q=$('search').value.trim().toLowerCase(),arr=records.filter(r=>(current==='all'||typeOf(r.file)===current)&&r.file.name.toLowerCase().includes(q));
+ if(reverse)arr=arr.slice().reverse();filesEl.innerHTML='';
+ if(!arr.length){filesEl.innerHTML='<div class="empty">لا توجد ملفات هنا</div>';return}
+ arr.forEach(r=>{
+  let f=r.file,kind=typeOf(f),card=document.createElement('article');card.className='file';
+  let icon=document.createElement('div');icon.className='fileIcon';icon.textContent=kind==='image'?'صورة':kind==='video'?'فيديو':'ملف';
+  let nm=document.createElement('div');nm.className='fileName';nm.textContent=f.name;
+  let mt=document.createElement('div');mt.className='fileMeta';mt.textContent=prettySize(f.size);
+  let btns=document.createElement('div');btns.className='fileBtns';
+  let view=document.createElement('button');view.textContent='معاينة';view.onclick=()=>previewFile(r);
+  let down=document.createElement('button');down.textContent='تنزيل';down.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
+  btns.append(view,down);card.append(icon,nm,mt,btns);filesEl.append(card);
+ });
+}
+function setView(v){current=v;$('heading').textContent=({all:'كل الملفات',image:'الصور',video:'الفيديوهات',other:'ملفات أخرى'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+upload.onchange=e=>{records.push(...Array.from(e.target.files).map(file=>({file})));render();upload.value=''};
+$('search').oninput=render;$('sort').onclick=()=>{reverse=!reverse;$('sort').textContent=reverse?'ترتيب: الأقدم':'ترتيب: الأحدث';render()};
+function openModal(id){$(id).style.display='flex'}function closeModals(){document.querySelectorAll('.overlay').forEach(x=>x.style.display='none')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModals()}));
+$('settingsOpen').onclick=()=>openModal('settingsModal');
+$('bgFile').onchange=e=>{let f=e.target.files[0];if(!f)return;if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=URL.createObjectURL(f);let b=$('backdrop');b.pause();b.removeAttribute('src');b.load();if(f.type.startsWith('video/')){b.src=bgUrl;b.style.display='block';b.play().catch(()=>{})}else{b.poster=bgUrl;b.style.display='block';b.style.backgroundImage=`url("${bgUrl}")`;b.style.objectFit='cover';b.src='';b.load();b.style.backgroundImage=`url("${bgUrl}")`;b.style.backgroundSize='cover';b.style.backgroundPosition='center'}};
+function applyBg(){let o=+$('opacity').value,z=+$('zoom').value,x=+$('posX').value,y=+$('posY').value,bl=+$('blur').value;$('shade').style.background=`rgba(8,12,22,${o/100})`;$('backdrop').style.transform=`translate(${x}%,${y}%) scale(${z/100})`;$('backdrop').style.filter=`blur(${bl}px)`;$('opVal').textContent=o+'%';$('zoomVal').textContent=z+'%';$('xVal').textContent=x+'%';$('yVal').textContent=y+'%';$('blurVal').textContent=bl+'px'}
+['opacity','zoom','posX','posY','blur'].forEach(id=>$(id).oninput=applyBg);
+$('resetBg').onclick=()=>{[['opacity',35],['zoom',100],['posX',0],['posY',0],['blur',0]].forEach(([id,v])=>$(id).value=v);applyBg()};
+$('defaultBg').onclick=()=>{if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=null;$('backdrop').style.display='none';$('backdrop').removeAttribute('src');$('backdrop').style.backgroundImage='none';$('bgFile').value='';$('resetBg').click()};
+$('saveName').onclick=()=>{let n=$('nameInput').value.trim();if(n){$('brand').textContent=n;document.title=n;closeModals()}};
+function previewFile(r){let f=r.file,k=typeOf(f),u=URL.createObjectURL(f);$('previewTitle').textContent=f.name;$('previewContent').innerHTML='';let el;if(k==='image'){el=document.createElement('img');el.src=u}else if(k==='video'){el=document.createElement('video');el.src=u;el.controls=true;el.autoplay=true;el.playsInline=true}else{let p=document.createElement('p');p.textContent='المعاينة غير متاحة لهذا النوع من الملفات.';$('previewContent').append(p);openModal('previewModal');return}el.className='preview';el.style.maxWidth='100%';$('previewContent').append(el);openModal('previewModal')}
+applyBg();
+</script>
+</body></html>
