@@ -7,39 +7,60 @@
 <title>مساحتي</title>
 <style>
 :root{--bg:#101522;--panel:rgba(19,26,42,.10);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--txt:#f0f3fa;--muted:#a8b1c4;--glow:#a78bfa;--blue:#7dd3fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;font-weight:500}
 #backdrop{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1;filter:blur(0px);transform:scale(1);display:none}
 .shade{position:fixed;inset:0;z-index:-1;background:rgba(8,12,22,.05);pointer-events:none}
 .app{width:min(1120px,100%);margin:auto;min-height:100vh;padding:16px;display:grid;grid-template-columns:245px 1fr;gap:14px}
 .side,.main,.modalBox{background:var(--panel);border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:19px;box-shadow:0 10px 30px #0002}
 .side{padding:17px;display:flex;flex-direction:column;gap:15px;height:calc(100vh - 32px);position:sticky;top:16px}
-.brand{font-weight:700;font-size:19px;padding:4px 5px}.profile{display:flex;align-items:center;gap:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.brand{font-weight:800;font-size:19px;padding:4px 5px}
+.profile{display:flex;align-items:center;gap:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
 .avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#7dd3fc,#a78bfa);display:grid;place-items:center;color:#111827;font-weight:800}
-.profile small,.muted{color:var(--muted);font-size:12px}
-.menu{display:grid;gap:7px}.menu button{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:var(--txt);padding:11px 12px;border-radius:11px;font:inherit;cursor:pointer}
+.profile small,.muted{color:var(--muted);font-size:12px;font-weight:500}
+.menu{display:grid;gap:7px}
+.menu button{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:var(--txt);padding:11px 12px;border-radius:11px;font:inherit;font-weight:600;cursor:pointer}
 .menu button:hover,.menu button.active{background:#a78bfa18;border-color:#a78bfa55}
-.storageHint{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;line-height:1.7}
-.main{padding:20px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted)}
-button,.pick{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 13px;cursor:pointer}
+.storageHint{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;line-height:1.7;font-weight:500}
+.main{padding:20px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0 0 5px;font-weight:700}
+.sub{font-size:12px;color:var(--muted);font-weight:500}
+button,.pick{font:inherit;font-weight:600;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 13px;cursor:pointer}
 button:hover,.pick:hover{border-color:#a78bfa88;background:#a78bfa18}
 .primary{background:linear-gradient(135deg,#9c8be8,#7ebee8);border:0;color:#111827;font-weight:700}
 .primary:hover{filter:brightness(1.08)}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 12px}
-input[type=search]{flex:1;min-width:150px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(9,14,26,.10);color:var(--txt);font:inherit;outline:none}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.filter{font-size:12px;padding:7px 12px;color:var(--muted)}.filter.active{color:var(--txt);border-color:#a78bfa88;background:#a78bfa20}
+input[type=search]{flex:1;min-width:150px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(9,14,26,.10);color:var(--txt);font:inherit;font-weight:500;outline:none}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filter{font-size:12px;padding:7px 12px;color:var(--muted);font-weight:600}
+.filter.active{color:var(--txt);border-color:#a78bfa88;background:#a78bfa20}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
 .file{padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:none;-webkit-backdrop-filter:none;min-width:0}
-.fileIcon{height:75px;border-radius:10px;background:linear-gradient(135deg,#8b9cf022,#7dd3fc12);display:grid;place-items:center;font-size:24px;margin-bottom:10px;color:#c7d2fe}
-.fileName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fileMeta{font-size:11px;color:var(--muted);margin:4px 0 10px}
-.fileBtns{display:flex;gap:6px}.fileBtns button{font-size:11px;padding:6px 9px}
-.empty{grid-column:1/-1;text-align:center;padding:52px 10px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);line-height:2}
-.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:17px}
+.fileIcon{height:75px;border-radius:10px;background:linear-gradient(135deg,#8b9cf022,#7dd3fc12);display:grid;place-items:center;font-size:24px;margin-bottom:10px;color:#c7d2fe;font-weight:600}
+.fileName{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fileMeta{font-size:11px;color:var(--muted);font-weight:500;margin:4px 0 10px}
+.fileBtns{display:flex;gap:6px}
+.fileBtns button{font-size:11px;padding:6px 9px;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;padding:52px 10px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);line-height:2;font-weight:500}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:17px;font-weight:500}
 input[type=file]{display:none}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;justify-content:center;padding:14px;z-index:5}
+/* خلفية نافذة الإعدادات تبقى سميكة */
+#settingsModal{background:rgba(0,0,0,.62)}
+#settingsModal .modalBox{
+  background:rgba(22,30,48,.96);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+}
 .modalBox{width:min(480px,100%);max-height:90vh;overflow:auto;padding:18px}
-.modalHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modalHead h2{font-size:17px;margin:0}
-.close{padding:5px 10px}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px}
+.modalHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modalHead h2{font-size:17px;margin:0;font-weight:700}
+.close{padding:5px 10px}
+.field{margin:14px 0}
+.field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
 input[type=range]{width:100%;accent-color:#a78bfa}
 .modalActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
 .preview{max-width:100%;max-height:50vh;border-radius:12px;margin-top:12px}
@@ -77,7 +98,7 @@ input[type=range]{width:100%;accent-color:#a78bfa}
  <div class="field"><label>اسم التطبيق</label><input id="nameInput" type="search" value="مساحتي"></div>
  <div class="modalActions"><button class="primary" id="saveName">حفظ الاسم</button></div>
  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
- <h3 style="font-size:14px;margin:0 0 12px">خلفية التطبيق</h3>
+ <h3 style="font-size:14px;margin:0 0 12px;font-weight:700">خلفية التطبيق</h3>
  <label class="pick" for="bgFile">📁 اختر صورة أو فيديو</label><input id="bgFile" type="file" accept="image/*,video/*">
  <div class="field"><label>درجة التعتيم <span id="opVal">35%</span></label><input id="opacity" type="range" min="0" max="85" value="20"></div>
  <div class="field"><label>التكبير <span id="zoomVal">100%</span></label><input id="zoom" type="range" min="100" max="160" value="100"></div>
